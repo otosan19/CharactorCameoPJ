@@ -35,9 +35,9 @@
   },
   "brandAssets": {
     "banner": {
-      "source": "assets/brand/logo-source.png",
+      "source": "assets/brand/kanmon.webp",
       "includeLogoOverlay": false,
-      "alt": "静見おとの暫定ヒーローバナー"
+      "alt": "夕暮れの関門橋を背に振り返る静見おと"
     },
     "logo": {
       "source": "assets/brand/logo-source.png",
@@ -99,7 +99,7 @@
     "description": "YouTube再生リストから静見 おとのMVを再生できます。表示サイズは縦動画・横動画で切り替えられます。",
     "playlistUrl": "https://www.youtube.com/playlist?list=PL0Tn3FjrJUueglQetMupT3rhiLXAqhTxu",
     "embedUrl": "https://www.youtube.com/embed?listType=playlist&list=PL0Tn3FjrJUueglQetMupT3rhiLXAqhTxu&enablejsapi=1&playsinline=1",
-    "icon": "assets/brand/logo-source.png",
+    "icon": "assets/generated/brand/logo-320.webp",
     "trackTitle": "静見 おと MV Playlist",
     "trackSubtitle": "YouTube再生リスト",
     "orientationOptions": [
@@ -191,9 +191,7 @@
   },
   "rights": {
     "holderName": "音(otosa)",
-    "holderUrl": "未定義",
     "managedBy": "音(otosa)",
-    "managedByUrl": "未定義",
     "contact": "x.com/@otosa_vt",
     "contactUrl": "https://x.com/otosa_vt",
     "notice": "静見 おとの権利者は音(otosa)です。"
