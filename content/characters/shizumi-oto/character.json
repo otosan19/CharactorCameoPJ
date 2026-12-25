@@ -93,7 +93,15 @@
       "displayUrl": "@otosa"
     }
   ],
-  "contentLinks": [],
+  "contentLinks": [
+    {
+      "label": "静見おとアーカイブ",
+      "url": "https://shizumi-oto-archive.pages.dev/",
+      "icon": "assets/site/archive-ensemble.webp",
+      "displayUrl": "MV・ショートアニメ・アクター紹介",
+      "description": "作品を見に行く ↗"
+    }
+  ],
   "musicVideoPlayer": {
     "title": "静見 おと MV Player",
     "description": "YouTube再生リストから静見 おとのMVを再生できます。表示サイズは縦動画・横動画で切り替えられます。",

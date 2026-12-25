@@ -6,7 +6,15 @@ export function createShizumiOtoPageOverride({ character, escapeHtml, assetVersi
     ["roomwear", "プライベート", "ラベンダー色の部屋着の静見おと"]
   ];
   return {
-    headExtra: `<link rel="stylesheet" href="./assets/site/oto.css${version}">`,
+    headExtra: `<link rel="stylesheet" href="./assets/site/oto.css${version}">
+      <script type="module">
+        // The shared renderer labels the icon with the link title a second time.
+        const art = document.querySelector('#links a[href="https://shizumi-oto-archive.pages.dev/"] .link-icon-image img');
+        if (art) {
+          art.parentElement.removeAttribute("aria-label");
+          art.alt = "おととGPちゃんが開いた本から、星の光とともに8人の仲間が飛び出す。";
+        }
+      </script>`,
     bodyClass: "oto",
     mainClass: "oto-page",
     beforeHero: `
@@ -23,7 +31,7 @@ export function createShizumiOtoPageOverride({ character, escapeHtml, assetVersi
         <nav aria-label="静見おとのナビゲーション">
           <a href="#about">自己紹介</a>
           <a href="#visual">資料</a>
-          <a href="#links">SNS</a>
+          <a href="#links">リンク</a>
           <a class="oto-archive" href="https://shizumi-oto-archive.pages.dev/">作品アーカイブ <span aria-hidden="true">↗</span></a>
         </nav>
       </header>`,

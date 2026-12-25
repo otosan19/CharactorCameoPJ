@@ -289,6 +289,80 @@ body.oto {
 }
 .oto .link-card:hover { border-color: #74a6e7; }
 .oto .link-card small { color: var(--muted); }
+
+/* The archive uses the shared content link's image at its full 2:1 ratio. */
+.oto .link-group-contents > h3 { display: none; }
+.oto .link-card[href^="https://shizumi-oto-archive.pages.dev/"] {
+  grid-column: 1 / -1;
+  grid-template-columns: 66% minmax(0,1fr);
+  grid-template-rows: 1fr auto auto auto 1fr;
+  grid-template-areas: "art ." "art title" "art summary" "art action" "art .";
+  justify-items: center;
+  align-content: stretch;
+  text-align: center;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 20px;
+  color: #fff;
+  background: radial-gradient(ellipse at 100% 110%, #583575, transparent 40%),
+              linear-gradient(145deg, #10264a 54%, #1d4280);
+  box-shadow: 0 12px 32px #162f6026;
+
+  & .link-icon-image {
+    grid-area: art;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2;
+  }
+  & .link-icon-image img { object-fit: contain; border-radius: 0; }
+  & .link-icon-image + span {
+    grid-area: title;
+    font: 600 clamp(1.25rem,2.06vw,1.75rem)/1.45 var(--serif);
+    letter-spacing: .04em;
+  }
+  & .link-icon-image + span::before {
+    content: "";
+    display: block;
+    width: 1.15em;
+    height: 1.15em;
+    margin: 0 auto .6em;
+    background: #ffdea1;
+    clip-path: polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+  }
+  & small {
+    grid-area: summary;
+    color: #d8edff;
+    margin: .65em 0 1.8em;
+    font-size: clamp(.8rem,1.12vw,.92rem);
+  }
+  & em {
+    grid-area: action;
+    background: #fff;
+    color: #173369;
+    padding: .8em 1.8em;
+    border-radius: 99px;
+    font-size: .94rem;
+    letter-spacing: .04em;
+  }
+  &:is(:hover,:focus-visible) em { background: var(--sky); }
+
+  @media (max-width: 920px) {
+    & {
+      grid-template-columns: minmax(0,1fr);
+      grid-template-rows: repeat(4,auto);
+      grid-template-areas: "art" "title" "summary" "action";
+      padding-bottom: 22px;
+      border-radius: 15px;
+    }
+    & .link-icon-image + span { margin-top: 19px; }
+    & .link-icon-image + span::before { display: none; }
+    & small { margin: .4em 0 1.1em; }
+    & em { font-size: .86rem; }
+  }
+}
+
 .oto .links a, .oto .source-links a, .oto .visual-guide nav a {
   padding: 11px 18px;
   border: 1px solid #c4d8f1;
