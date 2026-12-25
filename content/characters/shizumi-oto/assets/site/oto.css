@@ -24,13 +24,10 @@ body.oto {
   align-items: center;
 }
 .oto-mast {
-  position: absolute;
-  top: 0;
-  z-index: 2;
-  left: 5%;
-  width: 90%;
-  height: 85px;
+  padding-inline: 5%;
+  min-height: 64px;
   justify-content: space-between;
+  background: #061a43;
   color: white;
   text-shadow: 0 2px 8px #00133d94;
 }
@@ -72,14 +69,14 @@ body.oto {
 }
 .oto .character-hero::before {
   z-index: -1;
-  background: linear-gradient(180deg,#02133f8c,transparent 24%,transparent 82%,#051938d6),
+  background: linear-gradient(180deg,#061a43,transparent 13%,transparent 82%,#051938d6),
               linear-gradient(90deg,#020e32a1, #031c533f 42%, transparent 64%);
 }
 .oto .character-hero .shell {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 72px 0 38px 1%;
+  padding: 32px 0 clamp(112px,10vw,184px) 1%;
   width: min(86%, 1460px);
   border: 0;
   background: none;
@@ -436,21 +433,21 @@ body.oto {
 
 @media (max-width: 740px) {
   body.oto { --width: 90%; }
-  .oto-mast { height: 64px; }
+  .oto-mast { min-height: 54px; }
   .oto-mast nav a:not(.oto-archive) { display: none; }
   .oto-mast nav { font-size: .8rem; }
   .oto-brand { font-size: 1rem; gap: 7px; }
   .oto-brand svg { width: 31px; height: 31px; }
   .oto .character-hero {
-    --picture: clamp(355px, 99vw, 510px);
+    --picture: clamp(328px, 93vw, 510px);
     min-height: auto;
     background: #061a43;
   }
   .oto .brand-banner-shell { height: var(--picture); }
-  .oto .brand-banner { object-position: 77% 50%; }
+  .oto .brand-banner { object-position: 71% 50%; }
   .oto .character-hero::before {
     height: var(--picture);
-    background: linear-gradient(#04143fc9,transparent 26%,transparent 54%,#061a43);
+    background: linear-gradient(#061a43,transparent 12%,transparent 54%,#061a43);
   }
   .oto .character-hero .shell { padding: calc(var(--picture) - 100px) 0 32px; }
   .oto .character-hero h1 { font-size: clamp(3rem,13vw,4.4rem); }
@@ -476,6 +473,11 @@ body.oto {
 }
 
 @media (max-width: 385px) {
+  .oto-mast { padding-inline: 4%; }
+  .oto-brand { font-size: .88rem; gap: 4px; }
+  .oto-brand svg { width: 24px; height: 24px; }
+  .oto-mast nav { font-size: .75rem; }
+  .oto-archive span { margin-left: 0; }
   .oto .link-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
   .oto .link-card .link-icon { grid-row: auto; }
   .oto-actions a { padding-inline: .9em; }

@@ -83,9 +83,7 @@ async function build() {
 
       for (const character of characters) {
         const characterDir = path.join(distDir, character.id);
-        const promptDir = path.join(distDir, "prompts", character.id);
         await mkdir(characterDir, { recursive: true });
-        await mkdir(promptDir, { recursive: true });
         await copyCharacterAssets(character, characterDir);
         await generateBrandAssets(character, characterDir);
         await generateTimelinePlaceholderAsset(characterDir);
@@ -134,12 +132,16 @@ async function build() {
         for (const page of hiddenPages(character)) {
           await writeFile(path.join(characterDir, `${page.slug}.html`), renderHiddenPage(character, page), "utf8");
         }
-        await writeFile(path.join(promptDir, "agent.md"), renderAgentPrompt(character), "utf8");
-        await writeFile(path.join(promptDir, "t2t.md"), renderTextToTextPrompt(character), "utf8");
-        await writeFile(path.join(promptDir, "image-default.md"), renderImagePrompt(character, { outfitMode: "default" }), "utf8");
-        await writeFile(path.join(promptDir, "video-default.md"), renderVideoPrompt(character, { outfitMode: "default" }), "utf8");
-        await writeFile(path.join(promptDir, "image-outfit-change.md"), renderImagePrompt(character, { outfitMode: "outfit-change" }), "utf8");
-        await writeFile(path.join(promptDir, "video-outfit-change.md"), renderVideoPrompt(character, { outfitMode: "outfit-change" }), "utf8");
+        if (publishesPrompts(character)) {
+          const promptDir = path.join(distDir, "prompts", character.id);
+          await mkdir(promptDir, { recursive: true });
+          await writeFile(path.join(promptDir, "agent.md"), renderAgentPrompt(character), "utf8");
+          await writeFile(path.join(promptDir, "t2t.md"), renderTextToTextPrompt(character), "utf8");
+          await writeFile(path.join(promptDir, "image-default.md"), renderImagePrompt(character, { outfitMode: "default" }), "utf8");
+          await writeFile(path.join(promptDir, "video-default.md"), renderVideoPrompt(character, { outfitMode: "default" }), "utf8");
+          await writeFile(path.join(promptDir, "image-outfit-change.md"), renderImagePrompt(character, { outfitMode: "outfit-change" }), "utf8");
+          await writeFile(path.join(promptDir, "video-outfit-change.md"), renderVideoPrompt(character, { outfitMode: "outfit-change" }), "utf8");
+        }
       }
 
       await buildAnimeTeaser();
@@ -870,6 +872,10 @@ function validateCharacter(character, filePath) {
     }
   }
 
+  if (character.publishPrompts !== undefined && typeof character.publishPrompts !== "boolean") {
+    throw new Error(`${filePath}: publishPrompts must be a boolean.`);
+  }
+
   const intro = character.siteIntroduction;
   if (intro !== undefined) {
     const hasText = (value) => typeof value === "string" && value.trim().length > 0;
@@ -948,12 +954,12 @@ function renderIndex(characters) {
                 <p>${escapeHtml(siteSummary(character))}</p>
                 <div class="links">
                   <a href="./${escapeHtml(character.id)}/">公式サイト</a>
-                  <a href="./prompts/${escapeHtml(character.id)}/agent.md">Agent</a>
+                  ${publishesPrompts(character) ? `<a href="./prompts/${escapeHtml(character.id)}/agent.md">Agent</a>
                   <a href="./prompts/${escapeHtml(character.id)}/t2t.md">T2T</a>
                   <a href="./prompts/${escapeHtml(character.id)}/image-default.md">Image</a>
                   <a href="./prompts/${escapeHtml(character.id)}/video-default.md">Video</a>
                   <a href="./prompts/${escapeHtml(character.id)}/image-outfit-change.md">Image Outfit</a>
-                  <a href="./prompts/${escapeHtml(character.id)}/video-outfit-change.md">Video Outfit</a>
+                  <a href="./prompts/${escapeHtml(character.id)}/video-outfit-change.md">Video Outfit</a>` : ""}
                 </div>
               </article>
             `).join("")}
@@ -9229,8 +9235,13 @@ function isHttpUrl(value) {
   return typeof value === "string" && /^https?:\/\//i.test(value);
 }
 
+function publishesPrompts(character) {
+  return character.publishPrompts !== false;
+}
+
 function renderAiPrompts(character) {
   const promptDocs = promptDocuments(character);
+  if (!promptDocs.length) return "";
   const hasFanworkGuidelines = Boolean(character.fanworkGuidelines);
   const hasOfficialFanworkGuidelines = character.fanworkGuidelines?.status === "official";
   const sectionClass = hasFanworkGuidelines ? "panel wide" : "panel wide prompts-solo";
@@ -9252,6 +9263,7 @@ function renderAiPrompts(character) {
 }
 
 function promptDocuments(character) {
+  if (!publishesPrompts(character)) return [];
   const basePath = `prompts/${character.id}`;
   return [
     {
@@ -9306,6 +9318,7 @@ function renderAiPromptHeadMetadata(character) {
     encodingFormat: "text/markdown",
     inLanguage: "ja"
   }));
+  if (!promptDocs.length) return "";
   const manifest = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -9496,6 +9509,7 @@ function renderPageMenu(character) {
   ];
 
   const visibleItems = items.filter(([id]) => {
+    if (id === "prompts") return publishesPrompts(character);
     if (id === "greeting") return Boolean(character.siteIntroduction);
     if (id === "links") {
       return hasItems(character.links) || hasItems(character.contentLinks);
@@ -10392,7 +10406,7 @@ function characterStructuredData(character, urlPath) {
       name: "Character Canon",
       url: absoluteUrl("")
     },
-    subjectOf: promptWorks
+    subjectOf: promptWorks.length ? promptWorks : undefined
   };
 }
 
